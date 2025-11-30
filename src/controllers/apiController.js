@@ -18,7 +18,7 @@ const saveData = (data) => {
 
 exports.calculateSavings = (req, res) => {
   try {
-    // 1. Ambil data dari input user (req.body)
+    // 1. Ambil data dari input user
     const { nama, target_harga, gaji, pengeluaran } = req.body;
 
     // 2. Logika Validasi Sederhana
@@ -26,7 +26,7 @@ exports.calculateSavings = (req, res) => {
       return res.status(400).json({ error: "Semua data harus diisi bro!" });
     }
 
-    // 3. LOGIKA UTAMA (Syarat fungsi JS & Math)
+    // 3. LOGIKA UTAMA
     const sisaUang = Number(gaji) - Number(pengeluaran);
 
     // Cek kalo tekor
@@ -38,7 +38,7 @@ exports.calculateSavings = (req, res) => {
       });
     }
 
-    // Hitung berapa bulan butuh nabung (Math.ceil buat pembulatan ke atas)
+    // Hitung berapa bulan butuh nabung
     const durasiBulan = Math.ceil(Number(target_harga) / sisaUang);
 
     // 4. Bungkus hasil jadi object
